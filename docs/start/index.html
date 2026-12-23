@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Get a price | Latch & Lintel</title>
+<meta name="description" content="Answer four questions and see a price range and a schedule for your kitchen, bathroom, attic, addition or whole house.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#c4c8cd">
+<link rel="canonical" href="https://keres-support.github.io/latch-and-lintel-site/start/">
+<meta property="og:title" content="Get a price | Latch & Lintel">
+<meta property="og:description" content="Answer four questions and see a price range and a schedule for your kitchen, bathroom, attic, addition or whole house.">
+<meta property="og:image" content="https://keres-support.github.io/latch-and-lintel-site/media/share.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c4c8cd'/%3E%3Cpath d='M9 6h14v22H9z' fill='%231a4680'/%3E%3Cpath d='M6 3h20v3H6z' fill='%23fff'/%3E%3Ccircle cx='20' cy='17' r='1.5' fill='%23e6c25a'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="inner start">
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top"><a class="logo" href="../"><svg viewBox="0 0 34 40" aria-hidden="true"><path d="M1 1h32v7H1zM5 11h5v28H5zM24 11h5v28h-5z"/><circle cx="19.5" cy="26" r="2.3"/></svg><span>Latch &amp; Lintel</span></a>
+<nav aria-label="Main" id="nav"><a href="../projects/">Projects</a><a href="../how-we-work/">How we work</a><a href="../studio/">Studio</a><a class="btn small" href="../start/" aria-current="page">Get a price</a></nav>
+<button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button></header>
+<main id="main"><section class="blue" id="price"><div class="wrap"><h1>What would yours cost?</h1><p class="lead">Four taps for an honest range. After one visit it turns into a fixed price.</p><form class="est" novalidate data-prices='{"kitchen":{"name":"Kitchen","min":100,"max":420,"start":220,"rate":[330,440,610]},"bathroom":{"name":"Bathroom","min":35,"max":150,"start":75,"rate":[520,690,960]},"addition":{"name":"Addition","min":140,"max":900,"start":340,"rate":[370,470,620]},"attic":{"name":"Attic","min":200,"max":900,"start":480,"rate":[190,250,340]},"house":{"name":"Whole house","min":1200,"max":4200,"start":2200,"rate":[170,240,330]}}'>
+  <div class="ask">
+    <fieldset data-step="0"><legend>What are we building?</legend><div class="opts"><label><input type="radio" name="what" value="kitchen"><span>Kitchen</span></label><label><input type="radio" name="what" value="bathroom"><span>Bathroom</span></label><label><input type="radio" name="what" value="addition"><span>Addition</span></label><label><input type="radio" name="what" value="attic"><span>Attic</span></label><label><input type="radio" name="what" value="house"><span>Whole house</span></label></div></fieldset>
+    <fieldset data-step="1" hidden><legend>About how big?</legend><p class="size"><output id="e-size"></output></p><input type="range" id="e-range" aria-label="Size in square feet"><p class="hint" id="e-hint"></p></fieldset>
+    <fieldset data-step="2" hidden><legend>How should it be finished?</legend><div class="opts tall"><label><input type="radio" name="finish" value="0"><span>Plain and solid<small>Good stock cabinets and fittings, fitted properly</small></span></label><label><input type="radio" name="finish" value="1"><span>Made for the room<small>Cabinets from our shop, stone and tile you choose</small></span></label><label><input type="radio" name="finish" value="2"><span>The best of everything<small>Hand-made tile, custom steel, nothing off a shelf</small></span></label></div></fieldset>
+    <fieldset data-step="3" hidden><legend>When would you like to start?</legend><div class="opts"><label><input type="radio" name="when" value="0"><span>As soon as you can</span></label><label><input type="radio" name="when" value="1"><span>In 3 to 6 months</span></label><label><input type="radio" name="when" value="2"><span>Just working it out</span></label></div></fieldset>
+    <fieldset data-step="4" hidden><legend>Where should we send it?</legend><div class="fields"><label>Your name<input id="e-name" name="name" autocomplete="name"></label><label>Town<input id="e-town" name="town" autocomplete="address-level2"></label><label>Email<input id="e-email" name="email" type="email" autocomplete="email"></label><label>Phone, if you like a call<input id="e-phone" name="phone" type="tel" autocomplete="tel"></label></div><p class="err" role="alert"></p><button class="btn light" type="submit">Send my estimate</button><p class="hint">This is a demo. Nothing you type is sent or saved.</p></fieldset>
+    <div class="move"><button type="button" class="back" hidden>Back</button><button type="button" class="btn light next" hidden>Next</button></div>
+  </div>
+  <div class="draw"><div class="sum" aria-live="polite"><p><span id="e-price">Pick a room to start</span><small id="e-weeks">The price and the drawing change as you go</small></p></div>
+    <svg viewBox="0 0 640 440" role="img" aria-label="Drawing of a house that changes as you answer"></svg></div>
+</form></div></section>
+<section class="after"><div class="wrap"><h2>What happens after you send it</h2><ol><li>We read it the same day and call or write back within one working day.</li><li>If it looks like a fit, your lead comes to see the house. It takes about an hour and costs nothing.</li><li>Two weeks later you have drawings and a range you can say no to.</li></ol><p>You can also call (973) 555-0142, Monday to Friday, 7:30 to 4:30.</p></div></section></main>
+<footer><div class="wrap"><div><a class="logo" href="../"><svg viewBox="0 0 34 40" aria-hidden="true"><path d="M1 1h32v7H1zM5 11h5v28H5zM24 11h5v28h-5z"/><circle cx="19.5" cy="26" r="2.3"/></svg><span>Latch &amp; Lintel</span></a><p>Design and build in north Jersey.<br>Montclair, Glen Ridge, Maplewood, South Orange, Ridgewood and nearby.</p></div>
+<nav aria-label="Footer"><a href="../projects/">Projects</a><a href="../how-we-work/">How we work</a><a href="../studio/">Studio</a><a href="../start/">Get a price</a></nav>
+<p><a href="tel:+19735550142">(973) 555-0142</a><br><a href="mailto:hello@latchandlintel.example">hello@latchandlintel.example</a></p>
+<p class="note">Latch &amp; Lintel is a made-up company. Its homes, prices and pictures are samples. Demo website by <a href="https://keresai.com">Keres AI</a>.</p></div></footer>
+<script type="module" src="../site.js"></script>
+<script type="module" src="../estimate.js"></script>
+</body>
+</html>
