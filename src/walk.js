@@ -44,18 +44,27 @@ function measure() {
 }
 const full = (im, a = 1) => { if (!im || a <= 0) return; const s = cover.s, reel = im.height === 720; c.globalAlpha = a; c.drawImage(im, cover.x, cover.y + (reel ? 2 * s : 0), PW * s, (reel ? 900 : PH) * s); c.globalAlpha = 1; };
 /** One column of the photo's siding, used to carry the wall out to the edges of the page. */
-function makeStrip(im) { const k = im.naturalWidth / PW, s = document.createElement('canvas'); s.width = 1; s.height = 1200; const x = s.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 345 * k, 0, 130 * k, im.naturalHeight, 0, 0, 1, 1200); x.globalAlpha = .5; x.fillStyle = '#c2c6cb'; x.fillRect(0, 0, 1, 940); return s; } // half as strong as in the photo, so words stay easy to read
-/** The page's own wall and ground, solid on its left side and fading out to the right. */
-function makeEdge() { const s = document.createElement('canvas'); s.width = 64; s.height = 1200; const x = s.getContext('2d'), g = x.createLinearGradient(2, 0, 64, 0); x.drawImage(strip, 0, 0, 1, 1200, 0, 0, 64, 1200); x.fillStyle = BED; x.fillRect(0, 1200 * .862, 64, 200); for (let i = 0; i <= 10; i++) g.addColorStop(i / 10, `rgba(0,0,0,${1 - ease(i / 10)})`); x.globalCompositeOperation = 'destination-in'; x.fillStyle = g; x.fillRect(0, 0, 64, 1200); return s; }
+function makeStrip(im) { // averaged by hand: graphics chips blur the boards away when they squeeze a picture this narrow
+  const k = im.naturalWidth / PW, w = Math.round(130 * k * 1200 / im.naturalHeight), t = document.createElement('canvas'); t.width = w; t.height = 1200; const x = t.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 345 * k, 0, 130 * k, im.naturalHeight, 0, 0, w, 1200);
+  const d = x.getImageData(0, 0, w, 1200).data, rows = []; for (let y = 0; y < 1200; y++) { const q = [0, 0, 0]; for (let i = 0; i < w; i++) for (let n = 0; n < 3; n++) q[n] += d[(y * w + i) * 4 + n] / w; rows.push(y < 940 ? [(q[0] + 194) / 2, (q[1] + 198) / 2, (q[2] + 203) / 2] : q); } // half as strong as in the photo, so words stay easy to read
+  return rows;
+}
+/** The page's own wall and ground: 64 solid columns, then 64 that fade out to the right. */
+function makeEdge() {
+  const s = document.createElement('canvas'); s.width = 128; s.height = 1200; const x = s.getContext('2d'), o = x.createImageData(128, 1200), bed = [42, 37, 35];
+  for (let y = 0; y < 1200; y++) for (let i = 0; i < 128; i++) { const q = y < 1200 * .862 ? strip[y] : bed, j = (y * 128 + i) * 4; for (let n = 0; n < 3; n++) o.data[j + n] = q[n]; o.data[j + 3] = 255 * (1 - ease(clamp((i - 66) / 61))); }
+  x.putImageData(o, 0, 0); return s;
+}
 function front(open, swing) {
   const e = ease(open), s = mix(rest.s, cover.s, e), X = mix(rest.x, cover.x, e), Y = mix(rest.y, cover.y, e);
-  c.fillStyle = BED; c.fillRect(0, 0, W, H); if (Y > 0) for (let t = Y; t > 0; t -= PH * s * .25) c.drawImage(strip, 0, 0, 1, 300, 0, t - PH * s * .25, W, PH * s * .25 + .6);
+  edge ??= makeEdge(); c.fillStyle = BED; c.fillRect(0, 0, W, H); if (Y > 0) for (let t = Y; t > 0; t -= PH * s * .25) c.drawImage(edge, 0, 0, 64, 300, 0, t - PH * s * .25, W, PH * s * .25 + .6);
+  if (X > 0) c.drawImage(edge, 0, 0, 64, 1200, 0, Y, W, PH * s);
   c.drawImage(swing > 0 ? still.open ?? still.door : still.door, X, Y, PW * s, PH * s);
   if (swing > 0 && swing < 1 && still.open) leaf(ease(swing) * SWING, X, Y, s, swing);
   if (open < 1) { // the page's own wall slides apart and the rest of the house appears
-    const soft = 80, go = e * (X + GAP[0] * PW * s + soft * 2), L = X + GAP[0] * PW * s - go, R = X + GAP[1] * PW * s + go, h = PH * s; edge ??= makeEdge();
-    c.drawImage(edge, 0, 0, 64, 1200, L - soft, Y, soft, h); if (L > soft) c.drawImage(edge, 0, 0, 1, 1200, -1, Y, L - soft + 1.5, h);
-    c.save(); c.translate(R + soft, 0); c.scale(-1, 1); c.drawImage(edge, 0, 0, 64, 1200, 0, Y, soft, h); c.restore(); if (R + soft < W) c.drawImage(edge, 0, 0, 1, 1200, R + soft - .5, Y, W - R - soft + 1.5, h);
+    const soft = 80, go = e * (X + GAP[0] * PW * s + soft * 2), L = X + GAP[0] * PW * s - go, R = X + GAP[1] * PW * s + go, h = PH * s;
+    c.drawImage(edge, 64, 0, 64, 1200, L - soft, Y, soft, h); if (L > soft) c.drawImage(edge, 0, 0, 64, 1200, -1, Y, L - soft + 1.5, h);
+    c.save(); c.translate(R + soft, 0); c.scale(-1, 1); c.drawImage(edge, 64, 0, 64, 1200, 0, Y, soft, h); c.restore(); if (R + soft < W) c.drawImage(edge, 0, 0, 64, 1200, R + soft - .5, Y, W - R - soft + 1.5, h);
   }
 }
 /** The door swings on its hinges: thin upright slices, each drawn as far away as it would really be. */
