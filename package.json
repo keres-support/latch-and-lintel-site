@@ -1,0 +1,8 @@
+{
+  "name": "latch-and-lintel-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Demo website for a home builder, by Keres AI",
+  "type": "module",
+  "scripts": { "build": "node build.mjs" }
+}
