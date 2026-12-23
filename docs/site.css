@@ -1,6 +1,6 @@
 @font-face { font-family: Besley; src: url(fonts/besley.woff2) format('woff2'); font-weight: 400 900; font-display: swap; }
 @font-face { font-family: Franklin; src: url(fonts/franklin.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
-@view-transition { navigation: auto; }
+@media (min-width: 821px) { @view-transition { navigation: auto; } }
 /* Colours are taken from the house: its siding, its white trim, its front door, the flower beds, the oak and the lemons. */
 :root { --wall: #c4c8cd; --trim: #f7f8f8; --door: #1a4680; --deep: #12325d; --bed: #2a2523; --ink: #15202d; --soft: #46525f; --oak: #dcb98a; --lemon: #f3c93b;
   --head: Besley, Rockwell, 'Roboto Slab', serif; --text: Franklin, 'Franklin Gothic Medium', Arial, sans-serif; --pad: clamp(20px, 4.4vw, 72px); --gap: clamp(76px, 10vw, 160px); }
